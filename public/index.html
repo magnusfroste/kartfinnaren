@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<title>Kartfinnaren – namn och läge, åk 4–6</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="skolappar:version" content="1">
+<meta name="skolappar:updated" content="2026-12-03">
+<meta name="description" content="Kartfinnaren i geografi åk 4–6: hitta sjöar, berg, floder, hav och länder på kartan över Sverige, Europa och världen. Frågorna läses upp med förinspelad röst.">
+<meta name="theme-color" content="#FBF7EF">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="site.webmanifest">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div id="startskarm">
+  <div class="startinre">
+    <div id="startkotte" aria-hidden="true"></div>
+    <h1>Kartfinnaren</h1>
+    <p class="starttext">Kartan är full av platser. Läs frågan, lyssna om du vill, och tryck på den prick där platsen ligger. Nivå 1 är Sverige, nivå 2 är Europa och nivå 3 är världen. Ett fel kostar inget: du får en ledtråd, och efter två försök lyser rätt prick.</p>
+    <button id="spela" class="play" type="button">Spela</button>
+    <p class="starttext liten">Åk 4–6, geografi. En runda tar ungefär fem minuter.</p>
+    <div class="larare">
+      <h2>För dig som är vuxen</h2>
+      <p><strong>Lgr22, geografi åk 4–6:</strong> ”Namn och läge på geografiska objekt i Sverige, Europa och världen. Ett urval av hav, sjöar, floder, berg, öknar, regioner, länder och städer.” (GE.4-6.1.5)</p>
+      <p>Appen tränar just den punkten i tre nivåer: Sverige (Vänern, Siljan, Kebnekaise, Gotland, Göta älv), Europa (Alperna, Medelhavet, Nordsjön, Donau, Pyrenéerna) och världen (Sahara, Amazonfloden, Nilen, Himalaya, Stilla havet). Kartan ritas ur Natural Earths öppna kartdata, och varje svar följs av en förklaring som skrivs och läses upp.</p>
+      <p>Kartbilden är förenklad: den visar länder och landområden i rätt läge men inte alla detaljer. Frågorna läses upp med förinspelad röst och står också skrivna, så appen fungerar med ljudet avstängt. Inga konton, ingen reklam, inga länkar ut, inga uppgifter om barn.</p>
+    </div>
+    <p class="version">Version 1 · uppdaterad 2026-12-03</p>
+  </div>
+</div>
+
+<header id="hud" hidden>
+  <button id="nivaKnapp" type="button" aria-label="Byt nivå">Sverige</button>
+  <span class="stjarna" aria-hidden="true">★</span><span id="stjarnText" aria-label="stjärnor i denna nivå">0</span>
+  <span id="prickar" aria-hidden="true"></span>
+  <button id="ljud" type="button" aria-label="Stäng av ljudet" aria-pressed="true">🔊</button>
+</header>
+
+<main id="spel" hidden>
+  <p id="fragText" aria-live="polite"></p>
+  <div id="karta">
+    <canvas id="duk" role="img" aria-label="Karta med sex numrerade prickar"></canvas>
+    <div id="markorer"></div>
+    <div id="kotte" aria-hidden="true"></div>
+  </div>
+  <p id="svarText" aria-live="polite"></p>
+</main>
+
+<div id="ruta" hidden>
+  <div class="ruteinre">
+    <div id="rutaKotte" aria-hidden="true"></div>
+    <p id="rutaText"></p>
+    <p id="rutaSiffra"></p>
+    <button id="rutaKnapp" type="button" aria-label="Fortsätt">▶</button>
+  </div>
+</div>
+
+<script src="kartor.js"></script>
+<script src="ljud/lines.js"></script>
+<script src="ljud/rosten.js"></script>
+<script src="data.js"></script>
+<script src="app.js"></script>
+<script src="https://www.skolappar.org/kotten.js" defer></script>
+</body>
+</html>

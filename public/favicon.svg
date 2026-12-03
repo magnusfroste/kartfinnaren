@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Kartfinnaren">
+<rect width="64" height="64" rx="14" fill="#2F6E62"/>
+<path d="M10 18 L21 14 L32 18 L43 14 L54 18 L54 47 L43 51 L32 47 L21 51 L10 47 Z" fill="#FBF7EF"/>
+<path d="M21 14 L21 51 M43 14 L43 51" stroke="#D6C9AE" stroke-width="1.6"/>
+<path d="M36 22 a7 7 0 0 1 7 7 c0 5 -7 13 -7 13 s-7 -8 -7 -13 a7 7 0 0 1 7 -7z" fill="#E8B94A"/>
+<circle cx="36" cy="29" r="2.6" fill="#2F6E62"/>
+</svg>
