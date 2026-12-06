@@ -14,12 +14,12 @@
     intro: 'Nivå 1. Sverige. Leta upp sjöar, berg, öar och floder på kartan.',
     fel1: 'Inte rätt prick. Läs frågan en gång till och tänk på var i landet det ligger.',
     markorer: [
-      { id: 'vanern', namn: 'Vänern', bokstav: 'A', x: 0.2150, y: 0.7250 },
-      { id: 'kebnekaise', namn: 'Kebnekaise', bokstav: 'B', x: 0.5714, y: 0.0979 },
-      { id: 'gotland', namn: 'Gotland', bokstav: 'C', x: 0.5786, y: 0.8252 },
-      { id: 'siljan', namn: 'Siljan', bokstav: 'D', x: 0.2857, y: 0.5804 },
-      { id: 'gotaalv', namn: 'Göta älv', bokstav: 'E', x: 0.1000, y: 0.8200 },
-      { id: 'stockholm', namn: 'Stockholm', bokstav: 'F', x: 0.5429, y: 0.6993 }
+      { id: 'vanern', namn: 'Vänern', bokstav: 'A', x: 0.2437, y: 0.7132 },
+      { id: 'kebnekaise', namn: 'Kebnekaise', bokstav: 'B', x: 0.5260, y: 0.1060 },
+      { id: 'gotland', namn: 'Gotland', bokstav: 'C', x: 0.5541, y: 0.8256 },
+      { id: 'siljan', namn: 'Siljan', bokstav: 'D', x: 0.3248, y: 0.5890 },
+      { id: 'gotaalv', namn: 'Göta älv', bokstav: 'E', x: 0.1288, y: 0.8029 },
+      { id: 'stockholm', namn: 'Stockholm', bokstav: 'F', x: 0.5224, y: 0.6973 }
     ],
     uppgifter: [
       { target: 'vanern',

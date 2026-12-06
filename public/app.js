@@ -36,6 +36,16 @@ const farg = (namn, fallback) => getComputedStyle(document.documentElement)
 let duk, ctx, karta;
 const PAD = 34;
 
+/* where the map goes on the canvas: a map with `aspekt` (width/height) keeps its shape
+   and sits in the middle; older maps fill the canvas as before */
+function ram(w, h, kart) {
+  const aw = w - PAD * 2, ah = h - PAD * 2;
+  const a = kart && kart.aspekt;
+  if (!a || aw <= 0 || ah <= 0) return { ox: PAD, oy: PAD, mw: aw, mh: ah };
+  const mw = Math.min(aw, ah * a), mh = mw / a;
+  return { ox: PAD + (aw - mw) / 2, oy: PAD + (ah - mh) / 2, mw: mw, mh: mh };
+}
+
 function layout() {
   const r = karta.getBoundingClientRect();
   if (!r.width || !r.height) return;
@@ -56,6 +66,7 @@ function rita(w, h) {
   const granser = kart.granser || [];
   const sjoar = kart.sjoar || [];
   const floder = kart.floder || [];
+  const grann = kart.grann || [];
   const hav = farg('--hav', '#E4EFF2');
   const land = farg('--land', '#EFE7D4');
   const strand = farg('--strand', '#D6C9AE');
@@ -63,16 +74,33 @@ function rita(w, h) {
   ctx.fillStyle = hav;
   ctx.fillRect(0, 0, w, h);
 
-  const mw = w - PAD * 2, mh = h - PAD * 2;
+  const r = ram(w, h, kart);
+  const mw = r.mw, mh = r.mh;
   if (mw <= 0 || mh <= 0) return;
+  const X = function (p) { return r.ox + p[0] * mw; };
+  const Y = function (p) { return r.oy + p[1] * mh; };
 
   /* rutnät – en diskret hjälp att se läget */
   ctx.strokeStyle = 'rgba(47,110,98,.10)';
   ctx.lineWidth = 1;
   for (let k = 1; k < 4; k += 1) {
-    ctx.beginPath(); ctx.moveTo(PAD + mw * k / 4, PAD); ctx.lineTo(PAD + mw * k / 4, PAD + mh); ctx.stroke();
-    ctx.beginPath(); ctx.moveTo(PAD, PAD + mh * k / 4); ctx.lineTo(PAD + mw, PAD + mh * k / 4); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(r.ox + mw * k / 4, r.oy); ctx.lineTo(r.ox + mw * k / 4, r.oy + mh); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(r.ox, r.oy + mh * k / 4); ctx.lineTo(r.ox + mw, r.oy + mh * k / 4); ctx.stroke();
   }
+
+  /* grannländer – dämpade, så landet på kartan syns tydligt */
+  ctx.fillStyle = 'rgba(214,201,174,.28)';
+  ctx.strokeStyle = 'rgba(214,201,174,.9)';
+  ctx.lineWidth = 1;
+  ctx.lineJoin = 'round';
+  grann.forEach(function (ring) {
+    if (!ring.length) return;
+    ctx.beginPath();
+    ring.forEach(function (p, k) { if (k === 0) ctx.moveTo(X(p), Y(p)); else ctx.lineTo(X(p), Y(p)); });
+    ctx.closePath();
+    ctx.fill();
+    ctx.stroke();
+  });
 
   ctx.fillStyle = land;
   ctx.strokeStyle = strand;
@@ -82,7 +110,7 @@ function rita(w, h) {
     if (!ring.length) return;
     ctx.beginPath();
     ring.forEach(function (p, k) {
-      const x = PAD + p[0] * mw, y = PAD + p[1] * mh;
+      const x = X(p), y = Y(p);
       if (k === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
     });
     ctx.closePath();
@@ -97,7 +125,7 @@ function rita(w, h) {
     if (!ring.length) return;
     ctx.beginPath();
     ring.forEach(function (p, k) {
-      const x = PAD + p[0] * mw, y = PAD + p[1] * mh;
+      const x = X(p), y = Y(p);
       if (k === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
     });
     ctx.closePath();
@@ -109,7 +137,7 @@ function rita(w, h) {
     if (seg.length < 2) return;
     ctx.beginPath();
     seg.forEach(function (p, k) {
-      const x = PAD + p[0] * mw, y = PAD + p[1] * mh;
+      const x = X(p), y = Y(p);
       if (k === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
     });
     ctx.stroke();
@@ -122,7 +150,7 @@ function rita(w, h) {
     if (ring.length < 2) return;
     ctx.beginPath();
     ring.forEach(function (p, k) {
-      const x = PAD + p[0] * mw, y = PAD + p[1] * mh;
+      const x = X(p), y = Y(p);
       if (k === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
     });
     ctx.closePath();
@@ -131,12 +159,12 @@ function rita(w, h) {
 }
 
 function placeraMarkorer(w, h) {
-  const mw = w - PAD * 2, mh = h - PAD * 2;
   const n = D.nivaer[S.niva];
+  const r = ram(w, h, (window.KARTOR || {})[n.karta]);
   knappar.forEach(function (b) {
     const m = n.markorer.find(function (x) { return x.id === b.dataset.id; });
-    b.style.left = (PAD + m.x * mw) + 'px';
-    b.style.top = (PAD + m.y * mh) + 'px';
+    b.style.left = (r.ox + m.x * r.mw) + 'px';
+    b.style.top = (r.oy + m.y * r.mh) + 'px';
   });
 }
 
